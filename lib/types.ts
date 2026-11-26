@@ -33,6 +33,7 @@ export type Decision = {
 };
 
 export type TurnResult = {
+  input: "speech" | "typed";
   transcript: string;
   classification: Classification;
   decision: Decision;
