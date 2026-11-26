@@ -2,6 +2,7 @@ import { USD_TO_INR } from "@/lib/cost";
 import type { Action, TurnResult } from "@/lib/types";
 
 const SILENCE_BUDGET_MS = 2000;
+const OPENING_CLIP = "Namaste, clinic mein aapka swagat hai. Bataiye?";
 
 const ACTION_LABELS: Record<Action, string> = {
   play_clip: "Play a clip",
@@ -16,7 +17,7 @@ type TurnTraceProps = {
 };
 
 export function TurnTrace({ result }: TurnTraceProps) {
-  const { transcript, classification, decision, timingsMs, costInr } = result;
+  const { input, transcript, classification, decision, timingsMs, costInr } = result;
   const isOverBudget = timingsMs.total > SILENCE_BUDGET_MS;
 
   return (
@@ -28,7 +29,16 @@ export function TurnTrace({ result }: TurnTraceProps) {
       )}
 
       <div className="step">
-        <p className="step-label">1. Transcript ({Math.round(timingsMs.stt)} ms)</p>
+        <p className="step-label">0. Parchi opens the call</p>
+        <p className="clip">{OPENING_CLIP}</p>
+      </div>
+
+      <div className="step">
+        <p className="step-label">
+          1. Transcript (
+          {input === "typed" ? "typed scenario, speech-to-text skipped" : `${Math.round(timingsMs.stt)} ms`}
+          )
+        </p>
         <p className="step-value">{transcript || "(empty)"}</p>
       </div>
 
