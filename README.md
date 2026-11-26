@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Parchi slice: one live caller turn
 
-## Getting Started
+One caller sentence goes in. Parchi's decision comes out, with the time and cost of every step.
 
-First, run the development server:
+## Why this piece
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The ₹1.13 per call cost, the 2-second silence rule and the "is the doctor in?" calls all depend on Parchi picking the right clip fast. A missed danger sign is the one failure that can hurt a patient.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What is real
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Mic audio goes to Sarvam speech-to-text (`saaras:v3`, codemix mode).
+- The transcript goes to `openai/gpt-6-luna` through OpenRouter, low reasoning effort, JSON schema output.
+- The decision rules are plain code in `lib/decide.ts`. The model never picks the action.
+- Time per step and cost per turn are measured, not made up.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What is stubbed
 
-## Learn More
+- No telephony, no WhatsApp, no text-to-speech. Clips show as text.
+- The doctor's status is a fixed line: "Doctor sahab 20 minute mein aa rahe hain."
+- Scenario buttons send typed text, so they skip speech-to-text.
 
-To learn more about Next.js, take a look at the following resources:
+## Run it
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Put `SARVAM_API_KEY` and `OPENROUTER_API_KEY` in `.env`.
+2. `pnpm install`, then `pnpm dev`, then open http://localhost:3000.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tests
 
-## Deploy on Vercel
+- `pnpm test`: unit tests for the decision rules and the cost maths. No network, no model.
+- `pnpm eval`: runs every scenario in `lib/scenarios.json` through the running app and compares the decision with the expected one. Needs `pnpm dev` running.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Where to read
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `lib/classify.ts`: the prompt.
+- `lib/decide.ts`: the rules and the clips.
+- `app/api/turn/route.ts`: the steps and their timers.
