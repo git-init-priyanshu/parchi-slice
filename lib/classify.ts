@@ -1,6 +1,8 @@
 import { INTENTS, type Classification } from "./types";
 
-const CHAT_URL = "https://api.openai.com/v1/chat/completions";
+const CHAT_URL = "https://openrouter.ai/api/v1/chat/completions";
+
+const MODEL = "openai/gpt-6-luna";
 
 const SYSTEM_PROMPT = `You listen to one caller sentence at a small Indian clinic. The caller speaks Hindi, English or a mix.
 Return the caller's intent, your confidence from 0 to 1, and whether the sentence contains a danger sign.
@@ -49,11 +51,11 @@ export async function classify(transcript: string): Promise<{
     method: "POST",
     headers: {
       "content-type": "application/json",
-      authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+      authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "gpt-6-luna",
-      reasoning_effort: "low",
+      model: MODEL,
+      reasoning: { effort: "low" },
       response_format: RESPONSE_SCHEMA,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
@@ -62,7 +64,7 @@ export async function classify(transcript: string): Promise<{
     }),
   });
   if (!response.ok) {
-    throw new Error(`OpenAI ${response.status}: ${await response.text()}`);
+    throw new Error(`OpenRouter ${response.status}: ${await response.text()}`);
   }
   const data = await response.json();
   const parsed = JSON.parse(data.choices[0].message.content);

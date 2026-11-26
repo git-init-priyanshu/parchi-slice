@@ -5,7 +5,7 @@ import { transcribe } from "@/lib/sarvam";
 import type { TurnResult } from "@/lib/types";
 
 export async function POST(request: Request) {
-  const missingKeys = ["SARVAM_API_KEY", "OPENAI_API_KEY"].filter((name) => !process.env[name]);
+  const missingKeys = ["SARVAM_API_KEY", "OPENROUTER_API_KEY"].filter((name) => !process.env[name]);
   if (missingKeys.length > 0) {
     return Response.json(
       { error: `Missing ${missingKeys.join(" and ")} in .env.local. Add it and restart pnpm dev.` },
