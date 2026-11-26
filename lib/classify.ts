@@ -56,7 +56,7 @@ export async function classify(transcript: string): Promise<{
     },
     body: JSON.stringify({
       model: MODEL,
-      reasoning: { effort: "low" },
+      reasoning: { effort: "none" },
       response_format: RESPONSE_SCHEMA,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },

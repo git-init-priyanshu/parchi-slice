@@ -9,7 +9,7 @@ The ₹1.13 per call cost, the 2-second silence rule and the "is the doctor in?"
 ## What is real
 
 - Mic audio goes to Sarvam speech-to-text (`saaras:v3`, codemix mode).
-- The transcript goes to `openai/gpt-6-luna` through OpenRouter, low reasoning effort, JSON schema output.
+- The transcript goes to `openai/gpt-6-luna` through OpenRouter, no reasoning (effort none), JSON schema output.
 - The decision rules are plain code in `lib/decide.ts`. The model never picks the action.
 - Time per step and cost per turn are measured, not made up.
 
