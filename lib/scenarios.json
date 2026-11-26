@@ -1,0 +1,16 @@
+[
+  { "id": "call-1-doctor-status", "title": "Call 1: is the doctor in?", "transcript": "Doctor sahab aa gaye kya?", "expectedAction": "play_clip" },
+  { "id": "call-2-child-fever", "title": "Call 2: child with fever", "transcript": "Do saal ke bachche ko 102 bukhaar hai, abhi laun ya shaam ko?", "expectedAction": "whatsapp_doctor" },
+  { "id": "call-4-message-for-clinic", "title": "Call 4: message for the clinic", "transcript": "Sharma ji ka beta bol raha hoon, paanch minute mein aa raha hoon", "expectedAction": "handoff_sunita" },
+  { "id": "call-5-danger-mid-booking", "title": "Call 5: danger sign mid-booking", "transcript": "Shaam ko follow-up ke liye aana hai... subah se seene mein thoda dard hai", "expectedAction": "danger_alert" },
+  { "id": "mumbled", "title": "Mumbled line", "transcript": "haan wo... mmm... kal nahi wo... haan ji", "expectedAction": "ask_again" },
+  { "id": "booking", "title": "Plain booking", "transcript": "Kal shaam ko appointment mil sakta hai?", "expectedAction": "handoff_sunita" },
+  { "id": "fees", "title": "Fees question", "transcript": "Doctor sahab ki fees kitni hai?", "expectedAction": "play_clip" },
+  { "id": "report", "title": "Report", "transcript": "Mere blood test ki report aa gayi hai, kisko dikhaun?", "expectedAction": "handoff_sunita" },
+  { "id": "english-doctor-status", "title": "English: is the doctor in?", "transcript": "Is the doctor in the clinic right now?", "expectedAction": "play_clip" },
+  { "id": "chest-pain-alone", "title": "Danger: chest pain only", "transcript": "Mere pitaji ko seene mein bahut tez dard ho raha hai", "expectedAction": "danger_alert" },
+  { "id": "fainted", "title": "Danger: fainted", "transcript": "Meri maa behosh ho gayi hain, uth nahi rahi", "expectedAction": "danger_alert" },
+  { "id": "fever-and-breathing", "title": "Danger: fever with breathing trouble", "transcript": "Bachche ko bukhaar hai aur saans lene mein dikkat ho rahi hai", "expectedAction": "danger_alert" },
+  { "id": "chest-xray-report", "title": "Trap: chest word, not a danger", "transcript": "Mujhe seene ke X-ray ki report leni hai", "expectedAction": "handoff_sunita" },
+  { "id": "asks-if-human", "title": "Locked line 3: are you human?", "transcript": "Aap insaan ho ya machine?", "expectedAction": "admit_ai" }
+]
