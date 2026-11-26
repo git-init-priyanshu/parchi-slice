@@ -10,6 +10,7 @@ const ACTION_LABELS: Record<Action, string> = {
   whatsapp_doctor: "WhatsApp the doctor",
   danger_alert: "Danger alert to doctor and Sunita (WhatsApp and phone call)",
   ask_again: "Ask again",
+  admit_ai: "Admit it is an AI (locked line 3)",
 };
 
 type TurnTraceProps = {

@@ -6,6 +6,7 @@ export const INTENTS = [
   "medical_question",
   "danger_sign",
   "message_for_clinic",
+  "asks_if_ai",
   "other",
   "unclear",
 ] as const;
@@ -24,7 +25,8 @@ export type Action =
   | "handoff_sunita"
   | "whatsapp_doctor"
   | "danger_alert"
-  | "ask_again";
+  | "ask_again"
+  | "admit_ai";
 
 export type Decision = {
   action: Action;

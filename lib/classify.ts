@@ -15,6 +15,7 @@ Intents:
 - medical_question: asks a health question or what to do about a symptom, not an emergency
 - danger_sign: the sentence is only about an emergency
 - message_for_clinic: leaves a message for the clinic, for example "I am coming in five minutes"
+- asks_if_ai: asks whether they are talking to a human, a machine or a computer
 - other: clear, but none of the above
 - unclear: garbled, empty or too short to understand
 

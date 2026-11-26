@@ -66,6 +66,12 @@ export function decide({ intent, confidence, dangerSign }: Classification): Deci
         reason: "Brief to Sunita with the caller's voice clip.",
         clips: ["Theek hai, main bol deti hoon."],
       };
+    case "asks_if_ai":
+      return {
+        action: "admit_ai",
+        reason: "Locked line 3: Parchi admits it is AI when asked.",
+        clips: ["Main clinic ki computer assistant hoon. Aapki baat clinic tak pahunchaungi."],
+      };
     case "other":
     case "unclear":
       return {
